@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${post.title}">Chi tiết bài viết</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <h1 th:text="${post.title}">Tiêu đề bài viết</h1>
+  <p>Đăng bởi <b th:text="${post.author.username}"></b> |
+    <span th:text="${#temporals.format(post.createdAt,'dd/MM/yyyy HH:mm')}"></span>
+  </p>
+</header>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+  <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+  <a href="/places" class="nav-link">Địa điểm nổi bật</a>
+  <a href="/news" class="nav-link">Tin tức & Mẹo</a>
+  <a href="/about" class="nav-link">Giới thiệu</a>
+
+  <!-- Guest -->
+  <span sec:authorize="isAnonymous()">
+        <a href="/login" class="nav-auth">Đăng nhập</a> |
+        <a href="/register" class="nav-auth">Đăng ký</a>
+    </span>
+
+  <!-- User -->
+  <span sec:authorize="isAuthenticated()">
+        👤 Xin chào, <b sec:authentication="name"></b> |
+        <a href="/user/profile">Hồ sơ</a> |
+        <a href="/logout" class="nav-auth">Đăng xuất</a>
+    </span>
+</nav>
+
+<!-- ========== POST CONTENT ========== -->
+<section class="post-content">
+  <img th:src="${post.coverImageUrl}" alt="Ảnh bài viết" class="post-img">
+  <div th:utext="${post.content}"></div>
+
+  <!-- Nếu có nhiều ảnh đi kèm -->
+  <div th:if="${post.images != null}">
+    <h4>Hình ảnh liên quan:</h4>
+    <div th:each="img : ${post.images}">
+      <img th:src="${img.imageUrl}" alt="Ảnh" style="max-width:300px;margin:5px;">
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh | Liên hệ: <a href="mailto:info@dulichtphcm.vn">info@dulichtphcm.vn</a></p>
+</footer>
+
+</body>
+</html>

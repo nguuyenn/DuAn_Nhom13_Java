@@ -1,0 +1,298 @@
+/* ======== RESET ======== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ======== HEADER ======== */
+header {
+    background: linear-gradient(to right, #0099ff, #00cc99);
+    color: white;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* ======== NAVIGATION ======== */
+nav {
+    background-color: #004d66;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #0099cc;
+}
+
+nav .nav-auth {
+    background-color: #006680;
+}
+
+nav .nav-auth:hover {
+    background-color: #00b3b3;
+}
+
+/* ======== SEARCH BAR ======== */
+.search-section {
+    background-color: #e6f7ff;
+    padding: 20px;
+    text-align: center;
+}
+
+.search-section form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.search-section input,
+.search-section select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 180px;
+}
+
+.search-section button {
+    padding: 8px 14px;
+    background-color: #0099cc;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-section button:hover {
+    background-color: #007399;
+}
+
+/* ======== FEATURED PLACES ======== */
+.places-section {
+    padding: 30px 5%;
+}
+
+.places-section h2 {
+    text-align: center;
+    color: #004d66;
+    margin-bottom: 20px;
+}
+
+.place-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.place-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.place-card:hover {
+    transform: translateY(-5px);
+}
+
+.place-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.place-info {
+    padding: 15px;
+}
+
+.place-info h3 {
+    color: #007399;
+    margin-bottom: 6px;
+}
+
+.place-info p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+}
+
+.place-info .btn,
+.place-info .btn-fav {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.place-info .btn {
+    background-color: #00b3b3;
+    color: white;
+}
+
+.place-info .btn:hover {
+    background-color: #008080;
+}
+
+.place-info .btn-fav {
+    background-color: #ff6666;
+    color: white;
+}
+
+.place-info .btn-fav:hover {
+    background-color: #e63946;
+}
+
+/* ======== NEWS SECTION ======== */
+.news-section {
+    background-color: #f0f8ff;
+    padding: 40px 5%;
+}
+
+.news-section h2 {
+    text-align: center;
+    color: #004d66;
+    margin-bottom: 25px;
+}
+
+.news-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding-bottom: 10px;
+}
+
+.news-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.news-card h3 {
+    color: #007399;
+    font-size: 1rem;
+    padding: 10px;
+}
+
+.news-card p {
+    font-size: 0.9rem;
+    padding: 0 10px;
+    color: #555;
+}
+
+.news-card .btn {
+    display: block;
+    text-align: center;
+    margin: 10px;
+    background-color: #00b3b3;
+    color: white;
+    border-radius: 6px;
+    padding: 6px;
+    text-decoration: none;
+}
+
+.news-card .btn:hover {
+    background-color: #009999;
+}
+
+/* ======== USER TOOLS ======== */
+.user-tools {
+    padding: 30px 5%;
+    text-align: center;
+}
+
+.user-tools h2 {
+    color: #004d66;
+    margin-bottom: 20px;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tool-card {
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: #007399;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.tool-card:hover {
+    background-color: #e6f7ff;
+}
+
+/* ======== FOOTER ======== */
+footer {
+    background-color: #004d66;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #66ccff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+    .search-section form {
+        flex-direction: column;
+    }
+    .tools {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📰 Tin tức & Mẹo du lịch</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <h1>📰 Tin tức & Mẹo du lịch</h1>
+  <p>Cập nhật thông tin và mẹo hữu ích cho chuyến đi của bạn!</p>
+</header>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+  <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+  <a href="/places" class="nav-link">Địa điểm nổi bật</a>
+  <a href="/news" class="nav-link">Tin tức & Mẹo</a>
+  <a href="/about" class="nav-link">Giới thiệu</a>
+
+  <!-- Guest -->
+  <span sec:authorize="isAnonymous()">
+        <a href="/login" class="nav-auth">Đăng nhập</a> |
+        <a href="/register" class="nav-auth">Đăng ký</a>
+    </span>
+
+  <!-- User -->
+  <span sec:authorize="isAuthenticated()">
+        👤 Xin chào, <b sec:authentication="name"></b> |
+        <a href="/user/profile">Hồ sơ</a> |
+        <a href="/logout" class="nav-auth">Đăng xuất</a>
+    </span>
+</nav>
+
+<!-- ========== SEARCH BAR ========== -->
+<section class="search-section">
+  <form th:action="@{/news}" method="get">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm tin tức...">
+    <button type="submit">🔍 Tìm kiếm</button>
+  </form>
+</section>
+
+<!-- ========== NEWS LIST ========== -->
+<section class="news-section">
+  <div th:if="${#lists.isEmpty(news)}">
+    <p>Không tìm thấy bài viết nào.</p>
+  </div>
+
+  <div class="news-list">
+    <div th:each="post : ${news}" class="news-card">
+      <img th:src="${post.coverImageUrl}" alt="Ảnh bài viết">
+      <h3 th:text="${post.title}"></h3>
+      <p th:text="${#strings.abbreviate(post.content, 120)}"></p>
+      <p><small>Đăng bởi: <span th:text="${post.author.username}"></span> |
+        <span th:text="${#temporals.format(post.createdAt,'dd/MM/yyyy HH:mm')}"></span></small></p>
+      <a th:href="@{'/news/' + ${post.postId}}" class="btn">Đọc thêm</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh | Liên hệ: <a href="mailto:info@dulichtphcm.vn">info@dulichtphcm.vn</a></p>
+</footer>
+
+</body>
+</html>

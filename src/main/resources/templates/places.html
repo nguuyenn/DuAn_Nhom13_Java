@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏞️ Địa điểm nổi bật - Du Lịch TP. Hồ Chí Minh</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <h1>🌆 Du Lịch TP. Hồ Chí Minh</h1>
+    <p>Khám phá văn hóa, ẩm thực và điểm đến hấp dẫn nhất Việt Nam!</p>
+</header>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+    <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+    <a th:href="@{/places}" class="nav-link">Địa điểm nổi bật</a>
+    <a th:href="@{/news}" class="nav-link">Tin tức & Mẹo</a>
+    <a th:href="@{/about}" class="nav-link">Giới thiệu</a>
+
+    <!-- Guest -->
+    <span sec:authorize="isAnonymous()">
+        <a href="/login" class="nav-auth">Đăng nhập</a> |
+        <a href="/register" class="nav-auth">Đăng ký</a>
+    </span>
+
+    <!-- User -->
+    <span sec:authorize="isAuthenticated()">
+        👤 Xin chào, <b sec:authentication="name"></b> |
+        <a href="/user/profile">Hồ sơ</a> |
+        <a href="/logout" class="nav-auth">Đăng xuất</a>
+    </span>
+</nav>
+
+<!-- ========== SEARCH BAR ========== -->
+<section class="search-section">
+    <form th:action="@{/places/search}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm địa điểm...">
+        <select name="type">
+            <option value="">-- Chọn loại địa điểm --</option>
+            <option value="Ẩm thực">Ẩm thực</option>
+            <option value="Di tích">Di tích</option>
+            <option value="Tham quan">Điểm tham quan</option>
+            <option value="Giải trí">Giải trí</option>
+        </select>
+        <select name="area">
+            <option value="">-- Chọn khu vực --</option>
+            <option value="Quận 1">Quận 1</option>
+            <option value="Quận 3">Quận 3</option>
+            <option value="Thủ Đức">Thành phố Thủ Đức</option>
+        </select>
+        <button type="submit">🔍 Tìm kiếm</button>
+    </form>
+</section>
+
+<!-- ========== PLACES LIST ========== -->
+<section class="places-section">
+    <div th:if="${#lists.isEmpty(places)}">
+        <p>Không tìm thấy địa điểm nào!</p>
+    </div>
+
+    <div class="place-list">
+        <div th:each="place : ${places}" class="place-card">
+            <img th:src="${place.mainImageUrl}" th:alt="${place.placeName}" class="place-img">
+            <div class="place-info">
+                <h3 th:text="${place.placeName}">Tên địa điểm</h3>
+                <p th:text="${#strings.abbreviate(place.description, 120)}"></p>
+                <p><strong>Địa chỉ:</strong> <span th:text="${place.address}"></span></p>
+                <p><strong>Loại:</strong> <span th:text="${place.type.typeName}"></span></p>
+                <p><strong>Khu vực:</strong> <span th:text="${place.area.areaName}"></span></p>
+
+                <a th:href="@{'/places/' + ${place.placeId}}" class="btn">Xem chi tiết</a>
+
+                <!-- Favorite / Unfavorite -->
+                <span sec:authorize="isAuthenticated()">
+                    <form th:action="@{${favoriteIds.contains(place.placeId)
+                        ? '/favorites/remove/' + place.placeId
+                        : '/favorites/add/' + place.placeId}}"
+                          method="post" style="display:inline">
+                        <button type="submit" class="btn-fav"
+                                th:text="${favoriteIds.contains(place.placeId)
+                                     ? '💔 Bỏ yêu thích'
+                                     : '❤️ Lưu yêu thích'}">
+                        </button>
+                    </form>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== NEWS SECTION ========== -->
+<section class="news-section">
+    <h2>📰 Tin tức & Mẹo du lịch</h2>
+    <div class="news-list">
+        <div th:each="post : ${news}" class="news-card">
+            <img th:src="${post.imageUrl}" alt="Ảnh bài viết">
+            <h3 th:text="${post.title}"></h3>
+            <p th:text="${#strings.abbreviate(post.summary, 100)}"></p>
+            <a th:href="@{'/news/' + ${post.id}}" class="btn">Đọc thêm</a>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-secondary" style="text-decoration: none;">⬅ Quay lại</a>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <p>© 2025 Du Lịch TP. Hồ Chí Minh | Liên hệ: <a href="mailto:info@dulichtphcm.vn">info@dulichtphcm.vn</a></p>
+</footer>
+
+</body>
+</html>

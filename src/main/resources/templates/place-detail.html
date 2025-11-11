@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${place.placeName}">Chi tiết địa điểm</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body>
+<!-- HEADER -->
+<header>
+    <h1 th:text="${place.placeName}">Tên địa điểm</h1>
+    <p>Khám phá địa điểm du lịch hấp dẫn tại TP. Hồ Chí Minh</p>
+</header>
+
+<!-- NAV -->
+<nav>
+    <a href="/index" class="nav-link">Trang chủ</a>
+    <a href="/places">Địa điểm</a>
+    <a href="/news">Tin tức</a>
+    <a href="/contact">Liên hệ</a>
+    <!-- Guest -->
+    <span sec:authorize="isAnonymous()">
+        <a href="/login" class="nav-auth">Đăng nhập</a> |
+        <a href="/register" class="nav-auth">Đăng ký</a>
+    </span>
+
+    <!-- User -->
+    <span sec:authorize="isAuthenticated()">
+        👤 Xin chào, <b sec:authentication="name"></b> |
+        <a href="/user/profile">Hồ sơ</a> |
+        <a href="/logout" class="nav-auth">Đăng xuất</a>
+    </span>
+</nav>
+
+<!-- CHI TIẾT ĐỊA ĐIỂM -->
+<section class="places-section">
+    <!-- Ảnh chính -->
+    <div class="text-center mb-4">
+        <img th:src="${place.mainImageUrl}" alt="Ảnh chính"
+             class="place-img"
+             style="max-height: 400px; border-radius: 12px;">
+    </div>
+
+    <!-- Thông tin -->
+    <div class="place-info" style="max-width: 900px; margin: 0 auto;">
+        <h2>Thông tin chi tiết</h2>
+        <p><strong>Loại:</strong> <span th:text="${place.type.typeName}"></span></p>
+        <p><strong>Khu vực:</strong> <span th:text="${place.area.areaName}"></span></p>
+        <p><strong>Địa chỉ:</strong> <span th:text="${place.address}"></span></p>
+        <p><strong>Giờ mở cửa:</strong> <span th:text="${place.openHours}"></span></p>
+        <p><strong>Giá vé:</strong> <span th:text="${place.ticketInfo}"></span></p>
+        <hr>
+        <p th:text="${place.description}">Mô tả địa điểm...</p>
+    </div>
+
+    <!-- Bộ sưu tập ảnh -->
+    <div class="mt-5" th:if="${images}">
+        <h2 style="text-align: center;">Bộ sưu tập ảnh</h2>
+        <div class="place-list mt-3">
+            <div class="place-card" th:each="img : ${images}">
+                <img th:src="${img.imageUrl}" class="place-img" th:alt="${img.caption}">
+                <div class="place-info">
+                    <p th:text="${img.caption}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gợi ý địa điểm khác -->
+    <div class="mt-5">
+        <h2 style="text-align: center;">🧭 Gợi ý địa điểm khác</h2>
+        <div class="place-list mt-3">
+<!--            <div class="place-card" th:each="p : ${#lists.take(places, 4)}">-->
+<!--                <img th:src="${p.mainImageUrl}" class="place-img">-->
+<!--                <div class="place-info">-->
+<!--                    <h3 th:text="${p.placeName}">Tên địa điểm</h3>-->
+<!--                    <a th:href="@{'/places/' + ${p.placeId}}" class="btn">Xem chi tiết</a>-->
+<!--                </div>-->
+<!--            </div>-->
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/" class="btn btn-secondary" style="text-decoration: none;">⬅ Quay lại</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 Du Lịch TP.HCM | <a href="/about">Về chúng tôi</a></p>
+</footer>
+</body>
+</html>

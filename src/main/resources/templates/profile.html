@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ của tôi</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<header>
+  <h1>Hồ sơ của bạn</h1>
+  <nav>
+    <a th:href="@{/index}">Trang chủ</a> |
+    <a th:href="@{/places}">Địa điểm</a> |
+    <a th:href="@{/favorites}">Yêu thích</a> |
+    <a href="/logout">Đăng xuất</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Thông tin cá nhân</h2>
+
+  <div th:if="${success}" style="color:green;">
+    <p th:text="${success}"></p>
+  </div>
+
+  <form th:action="@{/user/profile}" method="post">
+    <label>Họ tên:</label>
+    <input type="text" th:value="${user.username}" name="username" required/><br/><br/>
+
+    <label>Email:</label>
+    <input type="email" th:value="${user.email}" name="email" required/><br/><br/>
+
+    <label>Avatar URL:</label>
+    <input type="text" th:value="${user.avatarUrl}" name="avatarUrl"/><br/><br/>
+
+    <button type="submit">Cập nhật</button>
+  </form>
+</div>
+
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Giới thiệu</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <h1>🌆 Du Lịch TP. Hồ Chí Minh</h1>
+    <p>Khám phá văn hóa, ẩm thực và điểm đến hấp dẫn nhất Việt Nam!</p>
+</header>
+
+<!-- ========== NAVIGATION ========== -->
+<nav>
+    <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+    <a href="/places" class="nav-link">Địa điểm nổi bật</a>
+    <a href="/news" class="nav-link">Tin tức & Mẹo</a>
+    <a href="/about" class="nav-link active">Giới thiệu</a>
+
+    <span sec:authorize="isAnonymous()">
+        <a href="/login" class="nav-auth">Đăng nhập</a> |
+        <a href="/register" class="nav-auth">Đăng ký</a>
+    </span>
+
+    <span sec:authorize="isAuthenticated()">
+        👤 Xin chào, <b sec:authentication="name"></b> |
+        <a href="/user/profile">Hồ sơ</a> |
+        <a href="/logout" class="nav-auth">Đăng xuất</a>
+    </span>
+</nav>
+
+<!-- ========== ABOUT CONTENT ========== -->
+<section class="about-section" style="padding: 30px; max-width: 900px; margin: auto; background: #f9f9f9; border-radius: 10px;">
+    <h2>Giới thiệu về website</h2>
+    <p th:text="${description}"></p>
+
+    <h3>Chúng tôi cung cấp:</h3>
+    <ul>
+        <li>Thông tin chi tiết về các địa điểm du lịch tại TP. Hồ Chí Minh.</li>
+        <li>Hướng dẫn ẩm thực đường phố và nhà hàng nổi bật.</li>
+        <li>Tin tức, mẹo và kinh nghiệm du lịch.</li>
+        <li>Công cụ lập kế hoạch du lịch, vé tham quan và danh sách yêu thích.</li>
+    </ul>
+
+    <h3>Mục tiêu của chúng tôi</h3>
+    <p>Nâng cao trải nghiệm du lịch cho cả du khách trong nước và quốc tế bằng cách cung cấp thông tin chính xác, dễ tiếp cận và đáng tin cậy.</p>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <p>© 2025 Du Lịch TP. Hồ Chí Minh | Liên hệ: <a href="mailto:info@dulichtphcm.vn">info@dulichtphcm.vn</a></p>
+</footer>
+
+</body>
+</html>
