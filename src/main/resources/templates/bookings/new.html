@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>➕ Đặt vé mới</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+  <link rel="stylesheet" th:href="@{/css/bookings.css}">
+</head>
+<body>
+
+<header>
+  <h1>➕ Đặt vé mới</h1>
+  <nav>
+    <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+    <a th:href="@{/bookings}" class="nav-link">Vé tham quan</a>
+  </nav>
+</header>
+
+<section class="bookings-section">
+  <form th:action="@{/bookings/new}" method="post" class="booking-form">
+    <label>Chọn địa điểm:</label>
+    <select name="placeId" required>
+      <option th:each="place : ${places}" th:value="${place.placeId}" th:text="${place.placeName}"></option>
+    </select>
+
+    <label>Ngày tham quan:</label>
+    <input type="date" name="visitDate" required>
+
+    <label>Số lượng vé:</label>
+    <input type="number" name="quantity" placeholder="Số lượng vé" min="1" required>
+
+    <label>Loại vé:</label>
+    <select name="ticketType">
+      <option value="adult">Người lớn</option>
+      <option value="student">Học sinh/Sinh viên</option>
+      <option value="combo">Combo</option>
+    </select>
+
+    <button type="submit" class="btn btn-add">Đặt vé</button>
+    <a th:href="@{/bookings}" class="btn btn-back">⬅ Quay lại</a>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎫 Vé tham quan của tôi</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+  <link rel="stylesheet" th:href="@{/css/bookings.css}">
+</head>
+<body>
+
+<header>
+  <h1>🎫 Vé tham quan của tôi</h1>
+  <nav>
+    <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+    <a th:href="@{/bookings}" class="nav-link">Vé tham quan</a>
+  </nav>
+</header>
+
+<section class="bookings-section">
+  <a th:href="@{/bookings/new}" class="btn btn-add">➕ Đặt vé mới</a>
+
+  <div th:if="${#lists.isEmpty(tickets)}" class="empty-message">
+    <p>Chưa có vé nào.</p>
+  </div>
+
+  <div class="ticket-list">
+    <div th:each="ticket : ${tickets}" class="ticket-card">
+      <img th:src="${ticket.place.mainImageUrl}" alt="Ảnh địa điểm" class="ticket-img">
+      <div class="ticket-info">
+        <h3 th:text="${ticket.place.placeName}">Tên địa điểm</h3>
+        <p>📆 Ngày tham quan: <span th:text="${ticket.visitDate}"></span></p>
+        <p>Số lượng: <span th:text="${ticket.quantity}"></span></p>
+        <p>Loại vé: <span th:text="${ticket.ticketType}"></span></p>
+        <p>Giá: <span th:text="${ticket.unitPrice}"></span> VNĐ</p>
+        <p>Trạng thái: <span th:text="${ticket.status}"></span></p>
+
+        <form th:action="@{'/bookings/delete/' + ${ticket.ticketId}}" method="post">
+          <button type="submit" class="btn btn-delete">❌ Hủy vé</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+</footer>
+
+</body>
+</html>

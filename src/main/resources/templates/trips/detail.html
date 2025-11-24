@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${plan.planName}">Chi tiết lịch</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+  <link rel="stylesheet" th:href="@{/css/trips.css}">
+</head>
+<body>
+
+<header>
+  <h1 th:text="${plan.planName}">Tên lịch</h1>
+  <p>📆 <span th:text="${plan.startDate}"></span> - <span th:text="${plan.endDate}"></span></p>
+</header>
+
+<section class="trips-section">
+
+  <h2>Thêm địa điểm</h2>
+  <form th:action="@{'/trips/' + ${plan.planId} + '/add-item'}" method="post" class="add-item-form">
+    <select name="placeId" required>
+      <option th:each="place : ${places}" th:value="${place.placeId}" th:text="${place.placeName}"></option>
+    </select>
+    <input type="date" name="visitDate" required>
+    <input type="time" name="startTime" required>
+    <input type="time" name="endTime" required>
+    <input type="text" name="note" placeholder="Ghi chú">
+    <input type="number" name="sortOrder" placeholder="Thứ tự">
+    <button type="submit" class="btn">➕ Thêm</button>
+  </form>
+
+  <h2>Danh sách địa điểm</h2>
+  <div th:if="${#lists.isEmpty(items)}">
+    <p>Chưa có địa điểm nào.</p>
+  </div>
+
+  <div class="item-list">
+    <div th:each="item : ${items}" class="item-card">
+      <p>
+        <span th:text="${item.visitDate}"></span> -
+        <span th:text="${item.place.placeName}"></span>
+        (<span th:text="${item.startTime}"></span> - <span th:text="${item.endTime}"></span>)
+        <span th:text="${item.note}"></span>
+      </p>
+      <form th:action="@{'/trips/item/delete/' + ${item.itemId}}" method="post" style="display:inline">
+        <button type="submit" class="btn btn-delete">❌ Xóa</button>
+      </form>
+    </div>
+  </div>
+
+  <a th:href="@{/trips}" class="btn back-btn">⬅ Quay lại</a>
+</section>
+
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+</footer>
+
+</body>
+</html>

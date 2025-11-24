@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng ký - Du Lịch TP.HCM</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
     <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 <body>
@@ -16,14 +17,18 @@
         <input type="email" name="email" placeholder="Email" required>
         <input type="password" name="password" placeholder="Mật khẩu" required>
         <input type="password" name="confirmPassword" placeholder="Nhập lại mật khẩu" required>
-        <button type="submit">Đăng ký</button>
+        <button type="submit" class="btn">Đăng ký</button>
     </form>
 
+    <div class="messages">
+        <p th:text="${error}" class="error-msg"></p>
+        <p th:text="${message}" class="success-msg"></p>
+    </div>
+
     <div class="switch">
-        <p th:text="${error}"></p>
-        <p th:text="${message}"></p>
-        <p>Đã có tài khoản? <a href="/login">Đăng nhập</a></p>
+        <p>Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a></p>
     </div>
 </div>
+
 </body>
 </html>

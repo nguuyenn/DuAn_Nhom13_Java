@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý người dùng</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header class="admin-header">
+  <div class="header-left">
+    <h1>👤 Quản lý người dùng</h1>
+  </div>
+  <div class="header-right">
+    <a href="/admin/dashboard" class="btn btn-primary">🏠 Dashboard</a>
+    <a href="/admin/logout" class="btn btn-logout">🚪 Đăng xuất</a>
+  </div>
+</header>
+
+<section class="admin-section">
+  <a href="/admin/users/new" class="btn btn-add">➕ Thêm người dùng</a>
+
+  <table class="admin-table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tên</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Trạng thái</th>
+      <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+      <td th:text="${user.userId}"></td>
+      <td th:text="${user.username}"></td>
+      <td th:text="${user.email}"></td>
+      <td th:text="${user.role}"></td>
+      <td th:text="${user.status} ? 'Hoạt động' : 'Vô hiệu hóa'"></td>
+      <td>
+        <a th:href="@{'/admin/users/edit/' + ${user.userId}}" class="btn btn-edit">✏️ Sửa</a>
+        <form th:action="@{'/admin/users/delete/' + ${user.userId}}" method="post" style="display:inline">
+          <button type="submit" class="btn btn-delete">❌ Xóa</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="admin-footer">
+  <p>© 2025 Hệ thống quản trị Du Lịch TP.HCM</p>
+</footer>
+</body>
+</html>

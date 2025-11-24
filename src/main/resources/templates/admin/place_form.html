@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${pageTitle}">Thêm địa điểm</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header class="admin-header">
+  <h1 th:text="${pageTitle}"></h1>
+  <a href="/admin/places" class="btn btn-back">⬅ Quay lại</a>
+</header>
+
+<section class="form-section">
+  <form th:action="@{${place.placeId} != null ? '/admin/places/edit/' + ${place.placeId} : '/admin/places/new'}" method="post">
+    <label>Tên địa điểm:</label>
+    <input type="text" name="placeName" th:value="${place.placeName}" required>
+
+    <label>Địa chỉ:</label>
+    <input type="text" name="address" th:value="${place.address}">
+
+    <label>Mô tả:</label>
+    <textarea name="description" th:text="${place.description}"></textarea>
+
+    <label>Ảnh chính URL:</label>
+    <input type="text" name="mainImageUrl" th:value="${place.mainImageUrl}">
+
+    <label>Giờ mở cửa:</label>
+    <input type="text" name="openHours" th:value="${place.openHours}">
+
+    <label>Thông tin vé:</label>
+    <textarea name="ticketInfo" th:text="${place.ticketInfo}"></textarea>
+
+    <label>Đăng công khai:</label>
+    <input type="checkbox" name="isPublished" th:checked="${place.isPublished}">
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+  </form>
+</section>
+</body>
+</html>

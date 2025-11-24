@@ -4,44 +4,50 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hồ sơ của tôi</title>
-  <link rel="stylesheet" th:href="@{/css/index.css}">
+  <link rel="stylesheet" th:href="@{/css/profile.css}">
 </head>
 <body>
 
+<!-- ===================== HEADER ===================== -->
 <header>
   <h1>Hồ sơ của bạn</h1>
   <nav>
-    <a th:href="@{/index}">Trang chủ</a> |
-    <a th:href="@{/places}">Địa điểm</a> |
-    <a th:href="@{/favorites}">Yêu thích</a> |
-    <a href="/logout">Đăng xuất</a>
+    <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+    <a th:href="@{/places}" class="nav-link">Địa điểm</a>
+    <a th:href="@{/favorites}" class="nav-link">Yêu thích</a>
+    <a href="/logout" class="nav-auth">Đăng xuất</a>
   </nav>
 </header>
 
-<div class="container">
-  <h2>Thông tin cá nhân</h2>
+<!-- ===================== PROFILE FORM ===================== -->
+<section class="profile-section">
+  <div class="container profile-container">
+    <h2>Thông tin cá nhân</h2>
 
-  <div th:if="${success}" style="color:green;">
-    <p th:text="${success}"></p>
+    <div th:if="${success}" class="success-message">
+      <p th:text="${success}"></p>
+    </div>
+
+    <form th:action="@{/user/profile}" method="post" class="profile-form">
+      <label>Họ tên:</label>
+      <input type="text" th:value="${user.username}" name="username" required/>
+
+      <label>Email:</label>
+      <input type="email" th:value="${user.email}" name="email" required/>
+
+      <label>Avatar URL:</label>
+      <input type="text" th:value="${user.avatarUrl}" name="avatarUrl"/>
+
+      <button type="submit">Cập nhật</button>
+    </form>
   </div>
+</section>
 
-  <form th:action="@{/user/profile}" method="post">
-    <label>Họ tên:</label>
-    <input type="text" th:value="${user.username}" name="username" required/><br/><br/>
-
-    <label>Email:</label>
-    <input type="email" th:value="${user.email}" name="email" required/><br/><br/>
-
-    <label>Avatar URL:</label>
-    <input type="text" th:value="${user.avatarUrl}" name="avatarUrl"/><br/><br/>
-
-    <button type="submit">Cập nhật</button>
-  </form>
-</div>
-
+<!-- ===================== FOOTER ===================== -->
 <footer>
-  <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh | Liên hệ: <a href="mailto:info@dulichtphcm.vn">info@dulichtphcm.vn</a></p>
 </footer>
 
+<script th:src="@{/js/index.js}"></script>
 </body>
 </html>

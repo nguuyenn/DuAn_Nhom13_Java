@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${pageTitle}">Thêm tin tức</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header class="admin-header">
+  <h1 th:text="${pageTitle}"></h1>
+  <a href="/admin/news" class="btn btn-back">⬅ Quay lại</a>
+</header>
+
+<section class="form-section">
+  <form th:action="@{${post.postId} != null ? '/admin/news/edit/' + ${post.postId} : '/admin/news/new'}" method="post">
+    <label>Tiêu đề:</label>
+    <input type="text" name="title" th:value="${post.title}" required>
+
+    <label>Nội dung:</label>
+    <textarea name="content" th:text="${post.content}"></textarea>
+
+    <label>Ảnh bìa URL:</label>
+    <input type="text" name="coverImageUrl" th:value="${post.coverImageUrl}">
+
+    <label>Đăng công khai:</label>
+    <input type="checkbox" name="isPublished" th:checked="${post.isPublished}">
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+  </form>
+</section>
+</body>
+</html>

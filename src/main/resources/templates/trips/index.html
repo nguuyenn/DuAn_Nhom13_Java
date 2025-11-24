@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📅 Lịch trình của tôi</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/trips.css}">
+</head>
+<body>
+
+<header>
+    <h1>📅 Lịch trình của tôi</h1>
+    <nav>
+        <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+        <a th:href="@{/trips}" class="nav-link">Lịch trình</a>
+    </nav>
+</header>
+
+<section class="trips-section">
+    <a th:href="@{/trips/new}" class="btn create-btn">➕ Tạo lịch mới</a>
+
+    <div th:if="${#lists.isEmpty(plans)}" class="empty-message">
+        <p>Chưa có lịch trình nào.</p>
+    </div>
+
+    <div class="plan-list">
+        <div th:each="plan : ${plans}" class="plan-card">
+            <div class="plan-info">
+                <h3 th:text="${plan.planName}">Tên lịch</h3>
+                <p>📆 <span th:text="${plan.startDate}"></span> - <span th:text="${plan.endDate}"></span></p>
+            </div>
+            <div class="plan-actions">
+                <a th:href="@{'/trips/' + ${plan.planId}}" class="btn">Xem chi tiết</a>
+                <form th:action="@{'/trips/delete/' + ${plan.planId}}" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-delete">❌ Xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+</footer>
+
+</body>
+</html>

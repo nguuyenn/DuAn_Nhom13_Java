@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đăng nhập - Du Lịch TP.HCM</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
     <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 <body>
@@ -14,17 +15,20 @@
     <form th:action="@{/login}" method="post">
         <input type="email" name="email" placeholder="Email" required>
         <input type="password" name="password" placeholder="Mật khẩu" required>
-        <button type="submit">Đăng nhập</button>
+        <button type="submit" class="btn">Đăng nhập</button>
 
-        <p th:if="${param.error}" style="color:red;">Sai tên đăng nhập hoặc mật khẩu!</p>
-        <p th:if="${param.logout}" style="color:green;">Bạn đã đăng xuất thành công!</p>
-        <p th:if="${param.disabled}" style="color:red;">🚫 Tài khoản của bạn đã bị vô hiệu hóa, vui lòng liên hệ quản trị viên!</p>
-        <p th:if="${param.forbidden}" style="color:red;">⚠️ Bạn không có quyền truy cập trang này!</p>
-        <p th:if="${param.error == 'admin_only'}" style="color:red;">Tài khoản ADMIN chỉ được đăng nhập tại trang /admin/login!</p>
-        <p th:if="${param.error == 'user_only'}" style="color:red;">Tài khoản USER không thể truy cập trang quản trị!</p>
+        <div class="messages">
+            <p th:if="${param.error}" class="error-msg">❌ Sai tên đăng nhập hoặc mật khẩu!</p>
+            <p th:if="${param.logout}" class="success-msg">✅ Bạn đã đăng xuất thành công!</p>
+            <p th:if="${param.disabled}" class="error-msg">🚫 Tài khoản bị vô hiệu hóa, liên hệ quản trị!</p>
+            <p th:if="${param.forbidden}" class="error-msg">⚠️ Bạn không có quyền truy cập trang này!</p>
+            <p th:if="${param.error == 'admin_only'}" class="error-msg">⚠️ Tài khoản ADMIN chỉ đăng nhập tại /admin/login!</p>
+            <p th:if="${param.error == 'user_only'}" class="error-msg">⚠️ Tài khoản USER không thể truy cập trang quản trị!</p>
+        </div>
     </form>
+
     <div class="switch">
-        <p>Chưa có tài khoản? <a href="/register">Đăng ký</a></p>
+        <p>Chưa có tài khoản? <a th:href="@{/register}">Đăng ký</a></p>
     </div>
 </div>
 

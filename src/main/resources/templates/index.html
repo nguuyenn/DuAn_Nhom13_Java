@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🌆 Du Lịch TP. Hồ Chí Minh</title>
     <link rel="stylesheet" th:href="@{/css/index.css}">
+    <script th:src="@{/js/index.js}"></script>
 </head>
 <body>
 
@@ -37,27 +38,31 @@
 
 <!-- ========== SEARCH BAR ========== -->
 <section class="search-section">
-    <form th:action="@{/places/search}" method="get">
+    <form th:action="@{/index}" method="get">
         <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm kiếm địa điểm...">
+
         <select name="type">
             <option value="">-- Chọn loại địa điểm --</option>
-            <option value="Địa điểm du lịch">Địa điểm du lịch</option>
-            <option value="Nhà hàng">Nhà hàng</option>
-            <option value="Bảo tàng">Bảo tàng</option>
-            <option value="Công viên">Công viên</option>
-            <option value="Trung tâm mua sắm">Trung tâm mua sắm</option>
+            <option value="Địa điểm du lịch" th:selected="${type=='Địa điểm du lịch'}">Địa điểm du lịch</option>
+            <option value="Nhà hàng" th:selected="${type=='Nhà hàng'}">Nhà hàng</option>
+            <option value="Bảo tàng" th:selected="${type=='Bảo tàng'}">Bảo tàng</option>
+            <option value="Công viên" th:selected="${type=='Công viên'}">Công viên</option>
+            <option value="Trung tâm mua sắm" th:selected="${type=='Trung tâm mua sắm'}">Trung tâm mua sắm</option>
         </select>
+
         <select name="area">
             <option value="">-- Chọn khu vực --</option>
-            <option value="Quận 1">Quận 1</option>
-            <option value="Quận 3">Quận 3</option>
-            <option value="Quận 4">Quận 4</option>
-            <option value="Quận 5">Quận 5</option>
-            <option value="Quận Bình Thạnh">Quận Bình Thạnh</option>
+            <option value="Quận 1" th:selected="${area=='Quận 1'}">Quận 1</option>
+            <option value="Quận 3" th:selected="${area=='Quận 3'}">Quận 3</option>
+            <option value="Quận 4" th:selected="${area=='Quận 4'}">Quận 4</option>
+            <option value="Quận 5" th:selected="${area=='Quận 5'}">Quận 5</option>
+            <option value="Quận Bình Thạnh" th:selected="${area=='Quận Bình Thạnh'}">Quận Bình Thạnh</option>
         </select>
+
         <button type="submit">🔍 Tìm kiếm</button>
     </form>
 </section>
+
 
 <!-- ========== FEATURED PLACES ========== -->
 <section class="places-section">

@@ -6,6 +6,9 @@ import qlda.webdulich.models.User;
 import qlda.webdulich.repositories.UserRepository;
 import qlda.webdulich.services.UserService;
 
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -48,4 +51,15 @@ public class UserServiceImpl implements UserService {
     @Override
     public User findByEmail(String email) {return userRepository.findByEmail(email)
             .orElse(null);}
+    @Override
+    public User getCurrentUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        if (auth == null || auth.getPrincipal().equals("anonymousUser")) {
+            return null;
+        }
+
+        String email = auth.getName(); // Spring Security dùng email để login
+        return userRepository.findByEmail(email).orElse(null);
+    }
 }

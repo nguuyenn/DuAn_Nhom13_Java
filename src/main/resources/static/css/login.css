@@ -1,56 +1,100 @@
+/* ===================== LOGIN & REGISTER ===================== */
 body {
-    font-family: Arial, sans-serif;
-    background-color: #e9f5f9;
-    color: #003366;
+    background: #f0f8ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
+    min-height: 100vh;
 }
 
 .form-container {
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-    width: 350px;
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
     text-align: center;
 }
 
-h2 {
+.form-container h2 {
+    margin-bottom: 25px;
     color: #0077b6;
-    margin-bottom: 20px;
 }
 
-input {
-    width: 90%;
-    padding: 10px;
-    margin: 10px 0;
-    border-radius: 6px;
+.form-container input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 12px;
     border: 1px solid #0077b6;
+    outline: none;
+    font-size: 1rem;
 }
 
-button {
-    width: 95%;
-    background-color: #00b4d8;
-    color: white;
+.btn {
+    width: 100%;
+    padding: 12px;
     border: none;
-    padding: 10px;
-    border-radius: 6px;
+    border-radius: 12px;
+    background-color: #0077b6;
+    color: #fff;
+    font-weight: 600;
     cursor: pointer;
-    margin-top: 10px;
+    transition: all 0.3s ease;
 }
 
-button:hover {
-    background-color: #0096c7;
-}
-
-a {
-    color: #0077b6;
-    text-decoration: none;
+.btn:hover {
+    background-color: #00b4d8;
+    transform: translateY(-2px);
 }
 
 .switch {
     margin-top: 15px;
+}
+
+.switch a {
+    color: #0077b6;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+.messages {
+    margin: 10px 0;
+}
+
+.error-msg {
+    color: #ff4d4f;
+    font-weight: 500;
+}
+
+.success-msg {
+    color: #28a745;
+    font-weight: 500;
+}
+/* ===================== ADMIN LOGIN ===================== */
+.btn-admin {
+    background-color: #023e8a;
+    color: #fff;
+}
+
+.btn-admin:hover {
+    background-color: #0077b6;
+    transform: translateY(-2px);
+}
+
+#adminLoginForm h2 {
+    color: #023e8a;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .form-container {
+        padding: 20px;
+    }
 }

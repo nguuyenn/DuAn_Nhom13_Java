@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>➕ Tạo lịch mới</title>
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+  <link rel="stylesheet" th:href="@{/css/trips.css}">
+</head>
+<body>
+
+<header>
+  <h1>➕ Tạo lịch mới</h1>
+  <nav>
+    <a th:href="@{/index}" class="nav-link">Trang chủ</a>
+    <a th:href="@{/trips}" class="nav-link">Lịch trình</a>
+  </nav>
+</header>
+
+<section class="trips-section">
+  <form th:action="@{/trips/new}" method="post" class="new-plan-form">
+    <label>Tên lịch:</label>
+    <input type="text" name="planName" placeholder="Nhập tên lịch" required>
+
+    <label>Ngày bắt đầu:</label>
+    <input type="date" name="startDate" required>
+
+    <label>Ngày kết thúc:</label>
+    <input type="date" name="endDate" required>
+
+    <button type="submit" class="btn">Tạo lịch</button>
+    <a th:href="@{/trips}" class="btn back-btn">⬅ Quay lại</a>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 Du Lịch TP. Hồ Chí Minh</p>
+</footer>
+
+</body>
+</html>

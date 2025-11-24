@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${formTitle}">Quản lý Người dùng</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="header-left">
+    <h1>🛠 Bảng điều khiển Admin</h1>
+    <p>Xin chào, <b sec:authentication="name"></b>!</p>
+  </div>
+  <div class="header-right">
+    <a href="/admin/dashboard" class="btn btn-primary">🏠 Trang chủ</a>
+    <a href="/admin/logout" class="btn btn-logout">🚪 Đăng xuất</a>
+  </div>
+</header>
+
+<section class="admin-section">
+  <h2 th:text="${formTitle}">Thêm / Sửa Người dùng</h2>
+
+  <form th:action="@{${actionUrl}}" th:object="${user}" method="post" class="admin-form">
+    <label>Họ tên:</label>
+    <input type="text" th:field="*{username}" placeholder="Tên người dùng" required>
+
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" placeholder="Email" required>
+
+    <label>Vai trò:</label>
+    <select th:field="*{role}" required>
+      <option value="USER" th:selected="*{role=='USER'}">USER</option>
+      <option value="ADMIN" th:selected="*{role=='ADMIN'}">ADMIN</option>
+    </select>
+
+    <label>Trạng thái:</label>
+    <select th:field="*{status}" required>
+      <option th:value="true" th:selected="*{status==true}">Hoạt động</option>
+      <option th:value="false" th:selected="*{status==false}">Vô hiệu hóa</option>
+    </select>
+
+    <label>Mật khẩu:</label>
+    <input type="password" th:field="*{passwordHash}" placeholder="Để trống nếu không đổi">
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a href="/admin/users" class="btn btn-back">⬅ Quay lại</a>
+
+    <p th:if="${error}" style="color:red;" th:text="${error}"></p>
+    <p th:if="${message}" style="color:green;" th:text="${message}"></p>
+  </form>
+</section>
+
+<footer class="admin-footer">
+  <p>© 2025 Hệ thống quản trị Du Lịch TP.HCM</p>
+</footer>
+
+</body>
+</html>

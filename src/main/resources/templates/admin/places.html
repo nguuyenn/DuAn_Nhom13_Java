@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản lý địa điểm</title>
+  <link rel="stylesheet" th:href="@{/css/admin.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header class="admin-header">
+  <div class="header-left">
+    <h1>📍 Quản lý địa điểm</h1>
+  </div>
+  <div class="header-right">
+    <a href="/admin/dashboard" class="btn btn-primary">🏠 Dashboard</a>
+    <a href="/admin/logout" class="btn btn-logout">🚪 Đăng xuất</a>
+  </div>
+</header>
+
+<section class="admin-section">
+  <a href="/admin/places/new" class="btn btn-add">➕ Thêm địa điểm</a>
+
+  <table class="admin-table">
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Tên địa điểm</th>
+      <th>Địa chỉ</th>
+      <th>Hiển thị</th>
+      <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="place : ${places}">
+      <td th:text="${place.placeId}"></td>
+      <td th:text="${place.placeName}"></td>
+      <td th:text="${place.address}"></td>
+      <td th:text="${place.isPublished} ? 'Có' : 'Ẩn'"></td>
+      <td>
+        <a th:href="@{'/admin/places/edit/' + ${place.placeId}}" class="btn btn-edit">✏️ Sửa</a>
+        <form th:action="@{'/admin/places/delete/' + ${place.placeId}}" method="post" style="display:inline">
+          <button type="submit" class="btn btn-delete">❌ Xóa</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</section>
+
+<footer class="admin-footer">
+  <p>© 2025 Hệ thống quản trị Du Lịch TP.HCM</p>
+</footer>
+</body>
+</html>

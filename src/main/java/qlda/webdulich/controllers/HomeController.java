@@ -23,12 +23,17 @@ public class HomeController {
     private final PlaceService placeService;
     private final UserService userService;
 
-    @GetMapping({ "/","/index"})
-    public String showHomePage(@RequestParam(value = "keyword", required = false) String keyword, Model model, Principal principal) {
-        List<Place> places = placeService.searchPlaces(keyword);
+    @GetMapping({ "/", "/index" })
+    public String showHomePage(@RequestParam(value = "keyword", required = false) String keyword,
+                               @RequestParam(value = "type", required = false) String type,
+                               @RequestParam(value = "area", required = false) String area,
+                               Model model, Principal principal) {
+        List<Place> places = placeService.searchPlaces(keyword, type, area);
         model.addAttribute("places", places);
         model.addAttribute("keyword", keyword);
-        // Tạo Set<Long> favoriteIds để Thymeleaf check toggle favorite
+        model.addAttribute("type", type);
+        model.addAttribute("area", area);
+
         Set<Long> favoriteIds = new HashSet<>();
         if (principal != null) {
             User currentUser = userService.findByEmail(principal.getName());
@@ -41,7 +46,7 @@ public class HomeController {
         }
         model.addAttribute("favoriteIds", favoriteIds);
 
-        return "index"; // trỏ tới index.html (trong templates)
+        return "index";
     }
 
 //    @GetMapping("/places/{id}")
@@ -51,7 +56,7 @@ public class HomeController {
 //            return "error/404";
 //        }
 //        model.addAttribute("place", place);
-////        model.addAttribute("images", place.getImages());
+//        model.addAttribute("images", place.getImages());
 //        model.addAttribute("places", placeService.getPublishedPlaces()); // Gợi ý
 //        return "place-detail";
 //    }

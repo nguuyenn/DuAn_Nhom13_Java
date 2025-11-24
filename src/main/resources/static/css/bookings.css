@@ -1,0 +1,104 @@
+/* ===================== BOOKINGS ===================== */
+.bookings-section {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.ticket-card {
+    display: flex;
+    gap: 20px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    flex-wrap: wrap;
+}
+
+.ticket-card:hover {
+    transform: translateY(-3px);
+}
+
+.ticket-img {
+    width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.ticket-info h3 {
+    color: #0077b6;
+    margin: 0 0 5px 0;
+}
+
+.ticket-info p {
+    margin: 4px 0;
+}
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.booking-form label {
+    font-weight: 500;
+}
+
+.booking-form input, .booking-form select {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #0077b6;
+    outline: none;
+    font-size: 1rem;
+}
+
+.btn, .btn-add, .btn-back {
+    background-color: #0077b6;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.btn:hover, .btn-add:hover, .btn-back:hover {
+    background-color: #00b4d8;
+    transform: translateY(-2px);
+}
+
+.btn-delete {
+    background-color: #ff6b6b;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background-color: #ff8787;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ticket-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
